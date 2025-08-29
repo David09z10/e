@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spaceship Game</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: black;
+            color: white;
+        }
+        canvas {
+            display: block;
+            margin: auto;
+            background-color: #222;
+        }
+        #score {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div id="score">Score: 0</div>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        class Spaceship {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.width = 50;
+                this.height = 50;
+                this.speed = 5;
+                this.score = 0;
+            }
+            draw() {
+                ctx.fillStyle = 'white';
+                ctx.fillRect(this.x, this.y, this.width, this.height);
+            }
+            move(left, up) {
+                if (left) this.x -= this.speed;
+                if (up) this.y -= this.speed;
+            }
+        }
+
+        const spaceship = new Spaceship(canvas.width / 2, canvas.height - 60);
+
+        function spawnEnemies() {
+            // Logic to spawn enemies
+        }
+
+        function detectCollision() {
+            // Collision detection logic
+        }
+
+        function updateScore() {
+            document.getElementById('score').innerText = 'Score: ' + spaceship.score;
+        }
+
+        function gameLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            spaceship.draw();
+            spawnEnemies();
+            detectCollision();
+            updateScore();
+            requestAnimationFrame(gameLoop);
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') spaceship.move(true, false);
+            if (e.key === 'ArrowUp') spaceship.move(false, true);
+        });
+
+        gameLoop();
+    </script>
+</body>
+</html>
